@@ -238,7 +238,10 @@ The `println` inside a `defer` lambda body runs when the subscription reaches th
 | `doOnSubscribe` lambda | `onSubscribe` signal passes | once |
 | `map` / `doOnNext` lambda | each element passes | once per element |
 
-Rule of thumb: logic that should run once per request goes in the `defer` body; logic that should run per element goes in `map` / `doOnNext`.
+Rule of thumb: 
+Code outside any callback runs in the Assemble stage; 
+callbacks triggered by subscription/request signals run in the Subscribe stage; 
+callbacks triggered by data/termination signals run in the Execution stage.
 
 ## Observing Signals with `.log()`
 
